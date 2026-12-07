@@ -55,6 +55,7 @@ public class Case extends JButton implements ActionListener {
 
             this.imagePion = new ImageIcon(chemin);
 
+
             if (this.imagePion.getIconWidth() <= 0) {
                 String cheminRacine = (p.getCouleur() == CouleurPion.blanc)
                         ? "Icones/zebre.png"

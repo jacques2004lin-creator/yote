@@ -184,9 +184,7 @@ public class Plateau extends JPanel {
         CouleurPion couleurAdverse = (couleurAttaquant == CouleurPion.blanc) ? CouleurPion.noir : CouleurPion.blanc;
 
         // Verifie si le coup precedent etait un saut de prise (distance de 2 sur le plateau)
-        boolean etaitUnePrise = (dep.getTypeCase() == 0)
-                && (Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == 2
-                || Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == 2);
+        boolean etaitUnePrise = (dep.getTypeCase() == 0) && (Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == 2 || Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == 2);
 
         // Replacer le pion sur sa case de depart (plateau ou stock)
         dep.setPion(pionDeplace);
@@ -241,13 +239,13 @@ public class Plateau extends JPanel {
         }
 
         for (int i = 0; i < 12; i++) {
-            Case cBlanc = (Case) Yote.stockBlanc.getComponent(i);
-            cBlanc.setPion(new Pion(CouleurPion.blanc));
-            cBlanc.setBorder(Yote.empty);
+            Case couleurBlanc = (Case) Yote.stockBlanc.getComponent(i);
+            couleurBlanc.setPion(new Pion(CouleurPion.blanc));
+            couleurBlanc.setBorder(Yote.empty);
 
-            Case cNoir = (Case) Yote.stockNoir.getComponent(i);
-            cNoir.setPion(new Pion(CouleurPion.noir));
-            cNoir.setBorder(Yote.empty);
+            Case couleurNoir = (Case) Yote.stockNoir.getComponent(i);
+            couleurNoir.setPion(new Pion(CouleurPion.noir));
+            couleurNoir.setBorder(Yote.empty);
         }
 
         Yote.nbPionBlanc = 12;
