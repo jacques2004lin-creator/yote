@@ -55,8 +55,6 @@ public class Case extends JButton implements ActionListener {
 
             this.imagePion = new ImageIcon(chemin);
 
-            // Si tu lances le programme depuis la racine du projet (ex. dans VS Code)
-            // et non depuis un sous-dossier src/, on teste aussi sans "../"
             if (this.imagePion.getIconWidth() <= 0) {
                 String cheminRacine = (p.getCouleur() == CouleurPion.blanc)
                         ? "Icones/zebre.png"
