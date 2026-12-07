@@ -60,10 +60,9 @@ public class Plateau extends JPanel {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
-        if (dep.getOrdonnee() == arr.getOrdonnee()
-                && Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == dep.getPion().getMvtPrise()) {
-            int midAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
-            Case milieu = this.monPlateau[midAbs][dep.getOrdonnee()];
+        if (dep.getOrdonnee() == arr.getOrdonnee() && Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == dep.getPion().getMvtPrise()) {
+            int milieuAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
+            Case milieu = this.monPlateau[milieuAbs][dep.getOrdonnee()];
             return milieu.isOccupe() && milieu.getPion().getCouleur() != dep.getPion().getCouleur();
         }
         return false;
@@ -73,10 +72,9 @@ public class Plateau extends JPanel {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
-        if (dep.getAbscisse() == arr.getAbscisse()
-                && Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == dep.getPion().getMvtPrise()) {
-            int midOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
-            Case milieu = this.monPlateau[dep.getAbscisse()][midOrd];
+        if (dep.getAbscisse() == arr.getAbscisse() && Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == dep.getPion().getMvtPrise()) {
+            int milieuOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
+            Case milieu = this.monPlateau[dep.getAbscisse()][milieuOrd];
             return milieu.isOccupe() && milieu.getPion().getCouleur() != dep.getPion().getCouleur();
         }
         return false;
@@ -100,9 +98,9 @@ public class Plateau extends JPanel {
 
     public Case casePrise(Case dep, Case arr) {
         if (verifieDeplacementHorPrise(dep, arr) || verifieDeplacementVertPrise(dep, arr)) {
-            int midAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
-            int midOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
-            return this.monPlateau[midAbs][midOrd];
+            int milieuAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
+            int milieuOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
+            return this.monPlateau[milieuAbs][milieuOrd];
         }
         return null;
     }
@@ -198,9 +196,9 @@ public class Plateau extends JPanel {
 
         if (etaitUnePrise) {
             // 1. Restituer le pion saute (au milieu entre dep et arr)
-            int midAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
-            int midOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
-            this.monPlateau[midAbs][midOrd].setPion(new Pion(couleurAdverse));
+            int milieuAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
+            int milieuOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
+            this.monPlateau[milieuAbs][milieuOrd].setPion(new Pion(couleurAdverse));
 
             if (couleurAdverse == CouleurPion.blanc) {
                 Yote.nbPionBlanc++;
