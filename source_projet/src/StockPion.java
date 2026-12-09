@@ -16,7 +16,7 @@ public class StockPion extends JPanel {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 2; j++) {
                 this.monStockPion[i][j] = new Case(Color.BLACK, i, j, 1);
-                this.monStockPion[i][j].setPion(new Pion(this.couleur)); // <-- C'est cette ligne qui place les pions au démarrage
+                this.monStockPion[i][j].setPion(new Pion(this.couleur));
                 this.monStockPion[i][j].setBorder(Yote.empty);
                 this.add(this.monStockPion[i][j]);
             }
