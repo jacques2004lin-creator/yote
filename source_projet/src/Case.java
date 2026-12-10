@@ -58,20 +58,7 @@ public class Case extends JButton implements ActionListener {
                 chemin = "../Icones/guepard.png";
             }
             this.imagePion = new ImageIcon(chemin);
-            
-            if (this.imagePion.getIconWidth() <= 0) {
-                String cheminRacine;
-                if (p.getCouleur() == CouleurPion.blanc) {
-                    cheminRacine = "Icones/zebre.png";
-                } else {
-                    cheminRacine = "Icones/guepard.png";
-                }
-                this.imagePion = new ImageIcon(cheminRacine);
-            }
-
-            if (this.imagePion.getIconWidth() > 0) {
-                this.setIcon(this.imagePion);
-            }
+            this.setIcon(this.imagePion);
         }
     }
 
