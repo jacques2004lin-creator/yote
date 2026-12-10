@@ -27,6 +27,7 @@ public class Plateau extends JPanel {
         if (c == null) {
             return false;
         }
+        
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 5; j++) {
                 if (this.monPlateau[i][j] == c) {
@@ -36,20 +37,20 @@ public class Plateau extends JPanel {
         }
         return false;
     }
-
-    // Teste si le pion en dep peut se deplacer en arr :
-    // renvoie 0 si interdit, 1 si deplacement valide, 2 si prise valide
-    public int coupValide(Case dep, Case arr) {
+ 
+    public int coupValide(Case dep, Case arr) { //Teste si la Pion qui est en dep peut de deplacer en arr : renvoie 0 si deplacement interdit, 1 si deplacement valide, 2 si prise valide
         if (dep == null || arr == null || !dep.isOccupe()) {
             return 0;
         }
-        // Pose d'un pion depuis le stock sur une case vide du plateau
+        
         if (dep.getTypeCase() == 1 && isIn(arr) && !arr.isOccupe()) {
             return 1;
         }
+        
         if (verifieDeplacementHor(dep, arr) || verifieDeplacementVert(dep, arr)) {
             return 1;
         }
+        
         if (verifieDeplacementHorPrise(dep, arr) || verifieDeplacementVertPrise(dep, arr)) {
             return 2;
         }
@@ -60,6 +61,7 @@ public class Plateau extends JPanel {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
+        
         if (dep.getOrdonnee() == arr.getOrdonnee() && Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == dep.getPion().getMvtPrise()) {
             int milieuAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
             Case milieu = this.monPlateau[milieuAbs][dep.getOrdonnee()];
@@ -72,6 +74,7 @@ public class Plateau extends JPanel {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
+        
         if (dep.getAbscisse() == arr.getAbscisse() && Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == dep.getPion().getMvtPrise()) {
             int milieuOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
             Case milieu = this.monPlateau[dep.getAbscisse()][milieuOrd];
@@ -84,16 +87,14 @@ public class Plateau extends JPanel {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
-        return dep.getOrdonnee() == arr.getOrdonnee()
-                && Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == dep.getPion().getMvt();
+        return dep.getOrdonnee() == arr.getOrdonnee() && Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == dep.getPion().getMvt();
     }
 
     public boolean verifieDeplacementHor(Case dep, Case arr) {
         if (!isIn(dep) || !isIn(arr) || !dep.isOccupe() || arr.isOccupe()) {
             return false;
         }
-        return dep.getAbscisse() == arr.getAbscisse()
-                && Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == dep.getPion().getMvt();
+        return dep.getAbscisse() == arr.getAbscisse() && Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == dep.getPion().getMvt();
     }
 
     public Case casePrise(Case dep, Case arr) {
@@ -114,7 +115,6 @@ public class Plateau extends JPanel {
         CouleurPion couleurAdverse = prise.getPion().getCouleur();
         Yote.casePrise = null;
 
-        // Deplacement du pion sautant et suppression du pion saute
         arr.setPion(dep.getPion());
         dep.setPion(null);
         dep.setBorder(Yote.empty);
@@ -129,19 +129,9 @@ public class Plateau extends JPanel {
         Yote.scoreBlanc.setText("Score Joueur Blanc \n " + valueOf(Yote.nbPionBlanc));
         Yote.scoreNoir.setText("Score Joueur Noir \n" + valueOf(Yote.nbPionNoir));
 
-        // Si l'adversaire n'a plus de pion des la 1ere prise, fin de partie immediate
         if (Yote.nbPionBlanc == 0 || Yote.nbPionNoir == 0) {
             String[] lesTextes = {"Recommencer", "Fermer le jeu"};
-            int retour = JOptionPane.showOptionDialog(
-                    this,
-                    "Partie terminée. Le joueur " + couleurAdverse + " a perdu !",
-                    "Fin de jeu",
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.INFORMATION_MESSAGE,
-                    new ImageIcon(),
-                    lesTextes,
-                    lesTextes[0]
-            );
+            int retour = JOptionPane.showOptionDialog(this, "Partie terminée. Le joueur " + couleurAdverse + " a perdu !", "Fin de jeu", 1, 1, new ImageIcon(), lesTextes, lesTextes[0]);
             if (retour == 0) {
                 this.reinitialiser();
             } else {
@@ -150,7 +140,6 @@ public class Plateau extends JPanel {
             return;
         }
 
-        // Passage a l'etat 2 pour choisir le 2e pion adverse a prendre
         Fenetre.boutonAnnuler.setEnabled(true);
         Yote.etat = 2;
         Yote.fenetrePrincipale.repaint();
@@ -167,7 +156,13 @@ public class Plateau extends JPanel {
         dep.setBorder(Yote.empty);
 
         Fenetre.boutonAnnuler.setEnabled(true);
-        Yote.joueur = (Yote.joueur == CouleurPion.blanc) ? CouleurPion.noir : CouleurPion.blanc;
+        
+        if (Yote.joueur == CouleurPion.blanc) {
+            Yote.joueur = CouleurPion.noir;
+        } else {
+            Yote.joueur = CouleurPion.blanc;
+        }
+        
         Yote.etat = 0;
 
         Yote.fenetrePrincipale.repaint();
@@ -181,19 +176,21 @@ public class Plateau extends JPanel {
 
         Pion pionDeplace = arr.getPion();
         CouleurPion couleurAttaquant = pionDeplace.getCouleur();
-        CouleurPion couleurAdverse = (couleurAttaquant == CouleurPion.blanc) ? CouleurPion.noir : CouleurPion.blanc;
-
-        // Verifie si le coup precedent etait un saut de prise (distance de 2 sur le plateau)
+        CouleurPion couleurAdverse; 
+        if (couleurAttaquant == CouleurPion.blanc) {
+            couleurAdverse = CouleurPion.noir;
+        } else {
+            couleurAdverse = CouleurPion.blanc;
+        }
+        
         boolean etaitUnePrise = (dep.getTypeCase() == 0) && (Yote.abs(dep.getAbscisse() - arr.getAbscisse()) == 2 || Yote.abs(dep.getOrdonnee() - arr.getOrdonnee()) == 2);
-
-        // Replacer le pion sur sa case de depart (plateau ou stock)
+        
         dep.setPion(pionDeplace);
         arr.setPion(null);
         dep.setBorder(Yote.empty);
         arr.setBorder(Yote.empty);
 
         if (etaitUnePrise) {
-            // 1. Restituer le pion saute (au milieu entre dep et arr)
             int milieuAbs = (dep.getAbscisse() + arr.getAbscisse()) / 2;
             int milieuOrd = (dep.getOrdonnee() + arr.getOrdonnee()) / 2;
             this.monPlateau[milieuAbs][milieuOrd].setPion(new Pion(couleurAdverse));
@@ -204,7 +201,6 @@ public class Plateau extends JPanel {
                 Yote.nbPionNoir++;
             }
 
-            // 2. Si le 2e pion avait deja ete pris (on etait repasse en etat 0), le restituer aussi
             if (Yote.etat == 0 && Yote.casePrise != null && !Yote.casePrise.isOccupe()) {
                 Yote.casePrise.setPion(new Pion(couleurAdverse));
                 if (couleurAdverse == CouleurPion.blanc) {
@@ -216,7 +212,6 @@ public class Plateau extends JPanel {
             }
             Yote.joueur = couleurAttaquant;
         } else {
-            // Coup simple ou pose depuis le stock
             Yote.joueur = couleurAttaquant;
         }
 
