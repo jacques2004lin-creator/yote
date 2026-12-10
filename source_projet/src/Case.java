@@ -159,7 +159,7 @@ public class Case extends JButton implements ActionListener {
             } else {
                 if (Yote.etat == 2) {
                     // Choix du deuxième pion à prendre
-                    boolean finPArtie = false;
+                    boolean finPartie = false;
                     Yote.casePrise = ((Case) e.getSource());
                     CouleurPion couleurSuiv = CouleurPion.blanc;
                     if (Yote.joueur == CouleurPion.blanc) {
@@ -172,16 +172,16 @@ public class Case extends JButton implements ActionListener {
                         if (Yote.joueur == CouleurPion.blanc) {
                             Yote.nbPionNoir--;
                             if (Yote.nbPionNoir == 0) {
-                                finPArtie = true;
+                                finPartie = true;
                             }
                         } else {
                             Yote.nbPionBlanc--;
                             if (Yote.nbPionBlanc == 0) {
-                                finPArtie = true;
+                                finPartie = true;
                             }
                         }
 
-                        if (finPArtie) {
+                        if (finPartie) {
                             //ouvrir une boite de dialogue pour signifier que le partie est finie : 2 choix fermer le jeu ou recommencer
                             JOptionPane d = new JOptionPane(); // les textes figurant // sur les boutons
                             String lesTextes[] = {"Recommencer", "Fermer le jeu"}; // indice du bouton qui a été // cliqué ou CLOSED_OPTION
