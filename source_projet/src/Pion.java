@@ -22,7 +22,6 @@ public class Pion {
         return this.couleur;
     }
 
-    @Override
     public String toString() {
         return "Pion " + this.couleur;
     }
