@@ -25,6 +25,13 @@ public class Plateau extends JPanel {
         }
     }
 
+    public Case getCase(int i, int j) {
+        if (i >= 0 && i < 6 && j >= 0 && j < 5) {
+            return this.monPlateau[i][j];
+        }
+        return null;
+    }
+
     public boolean isIn(Case c) {
         if (c == null) {
             return false;
