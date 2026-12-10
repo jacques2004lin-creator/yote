@@ -28,7 +28,6 @@ public class Fenetre extends JFrame {
 
         // Définition de l'action du bouton Annuler
         boutonAnnuler.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent event) {
                 Yote.unPlateau.annulerCoup(Yote.caseDep, Yote.caseArr);
             }
@@ -36,7 +35,6 @@ public class Fenetre extends JFrame {
 
         // Définition de l'action du bouton Réinitialiser
         boutonReinit.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent event) {
                 Yote.unPlateau.reinitialiser();
             }
